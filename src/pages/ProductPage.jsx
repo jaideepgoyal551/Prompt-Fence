@@ -33,6 +33,9 @@ function ProductHero({ product }) {
           <motion.p className="product-hero-description" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.28 }}>{product.description}</motion.p>
           <motion.div className="product-hero-actions" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}>
             <a className="button button-primary" href="#experience">Explore the experience <ArrowDown size={15} /></a>
+            {['ai-bot', 'create-custom-ai'].includes(product.slug) && (
+              <Link className="button button-quiet" to="/studio">Open chatbot studio <ArrowUpRight size={14} /></Link>
+            )}
             <span className="product-build-status"><i /> CONCEPT EXPERIENCE</span>
           </motion.div>
           <div className="product-hero-proof"><span><ShieldCheck size={15} /> Security-led by design</span><i /><span>Part of the PromptFence suite</span></div>

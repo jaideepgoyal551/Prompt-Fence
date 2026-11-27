@@ -30,6 +30,9 @@ export default function Navbar() {
           <NavLink className={({ isActive }) => `nav-link${isActive ? ' nav-link-active' : ''}`} end to="/">
             Home
           </NavLink>
+          <NavLink className={({ isActive }) => `nav-link${isActive ? ' nav-link-active' : ''}`} to="/studio">
+            Studio
+          </NavLink>
           <div className="nav-products-wrap" onMouseEnter={() => setProductsOpen(true)} onMouseLeave={() => setProductsOpen(false)}>
             <button
               aria-expanded={productsOpen}
@@ -50,12 +53,12 @@ export default function Navbar() {
               ))}
             </div>
           </div>
-          <Link className="nav-link nav-mobile-cta" to="/ai-bot">
-            Get started <ArrowUpRight size={15} />
+          <Link className="nav-link nav-mobile-cta" to="/studio">
+            Build a bot <ArrowUpRight size={15} />
           </Link>
         </nav>
-        <Link className="button button-small nav-cta" to="/ai-bot">
-          Get started <ArrowUpRight size={14} />
+        <Link className="button button-small nav-cta" to="/studio">
+          Build a bot <ArrowUpRight size={14} />
         </Link>
         <button
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}

@@ -348,34 +348,39 @@ The goal is to provide businesses with a unified platform where they can build, 
 
 ## 🚀 Getting Started
 
-### Run the frontend concept
+### Run the app locally
 
-The repository currently contains the React frontend only. Product screens are interactive visual concepts; they do not call a backend, process uploaded files, monitor activity, or connect to an AI provider. Node.js 20.19+ is required by Vite.
+The app includes a React chatbot studio and a Node.js API. The studio creates chatbots from pasted text or PDF/TXT files, embeds knowledge with Gemini, retrieves relevant sections for each question, and generates grounded answers. Node.js 20.19+ is required.
 
 ```bash
 git clone https://github.com/jaideepgoyal551/Prompt-Fence.git
 cd Prompt-Fence
 npm install
+```
+
+Copy `.env.example` to `.env` and set `GEMINI_API_KEY` from Google AI Studio. Keep this key server-side; never use a `VITE_` prefix or paste the key into frontend code.
+
+```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite. To create a production build, run `npm run build`.
+Open the Vite URL printed in the terminal. The development server proxies API requests to the Node API on port 3001. Create a production build with `npm run build`; run the built app and API together with `npm start`.
 
 The landing page's guardian character is a custom inline SVG animated with CSS and GSAP ScrollTrigger; it does not require a large 3D model or external image assets. Reduced-motion preferences are respected.
 
-Each of the four product routes includes its own interactive concept preview, scroll-driven three-step product story, animated workflow, and feature presentation. These interfaces use illustrative sample content and are not connected to backend services.
+Each chatbot's extracted knowledge and embeddings are stored in SQLite under `data/`. The bot access token is kept in the current browser, so clearing browser storage or switching devices loses access to that bot. Scanned PDFs without selectable text are not OCR-processed.
 
-### Backend services
+### Deployment
 
-Backend, security-engine, database, and provider integrations are planned, but are not present in this repository yet. No API credentials or environment variables are needed to run the frontend. Setup instructions will be added when backend services are implemented.
+Deploy as a Node.js web service with persistent disk storage (for example, Render). Use the repository root as the root directory, `npm install && npm run build` as the build command, and `npm start` as the start command. Set `GEMINI_API_KEY` in the host's environment and mount a persistent disk at `/var/data`, with `DATA_DIR=/var/data`. SQLite on ephemeral serverless storage is not persistent.
 
 ---
 
 ## 📊 Project Status
 
-**Development Status:** Frontend concept implemented; backend services planned.
+**Development Status:** React product experience and Gemini-powered chatbot studio implemented.
 
-The repository includes a responsive React experience with a scroll-led landing page, four dedicated product routes, and interactive sample interfaces. These screens are frontend concepts only; platform capabilities are not connected to backend services.
+The chatbot studio supports private, browser-held bot access, knowledge ingestion from text and selectable-text PDF/TXT files, Gemini embeddings, similarity-based retrieval, and grounded chat responses. The product pages remain interactive frontend concepts and are not connected to production security or enterprise services.
 
 ---
 
