@@ -348,66 +348,34 @@ The goal is to provide businesses with a unified platform where they can build, 
 
 ## 🚀 Getting Started
 
-The following setup will be supported as the project is implemented.
+### Run the frontend concept
 
-**Prerequisites**
-
-- Node.js
-- Python 3.11+
-- PostgreSQL
-- Redis
-- Docker
-- Qdrant
-- Gemini or OpenAI API credentials
-
-**Clone the repository**
+The repository currently contains the React frontend only. Product screens are interactive visual concepts; they do not call a backend, process uploaded files, monitor activity, or connect to an AI provider. Node.js 20.19+ is required by Vite.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/PromptFence.git
-
-cd PromptFence
-```
-
-**Install frontend dependencies**
-
-```bash
-cd frontend
+git clone https://github.com/jaideepgoyal551/Prompt-Fence.git
+cd Prompt-Fence
 npm install
+npm run dev
 ```
 
-**Install backend dependencies**
+Open the local URL printed by Vite. To create a production build, run `npm run build`.
 
-```bash
-cd ../backend
-npm install
-```
+The landing page's guardian character is a custom inline SVG animated with CSS and GSAP ScrollTrigger; it does not require a large 3D model or external image assets. Reduced-motion preferences are respected.
 
-**Install security engine dependencies**
+Each of the four product routes includes its own interactive concept preview, scroll-driven three-step product story, animated workflow, and feature presentation. These interfaces use illustrative sample content and are not connected to backend services.
 
-```bash
-cd ../security-engine
-pip install -r requirements.txt
-```
+### Backend services
 
-**Configure environment variables**
-
-Create `.env` files using the provided `.env.example` templates.
-
-Never commit API keys, database passwords, or other secrets to GitHub.
-
-**Run the application**
-
-The development services will be started through their respective development commands and Docker Compose configuration.
-
-*Note: Setup commands and deployment instructions will be finalized as implementation progresses.*
+Backend, security-engine, database, and provider integrations are planned, but are not present in this repository yet. No API credentials or environment variables are needed to run the frontend. Setup instructions will be added when backend services are implemented.
 
 ---
 
 ## 📊 Project Status
 
-**Development Status:** Planned / In Development
+**Development Status:** Frontend concept implemented; backend services planned.
 
-PromptFence is being designed as a modular AI security and enterprise infrastructure platform. Features will be marked complete as they are implemented, integrated, and tested.
+The repository includes a responsive React experience with a scroll-led landing page, four dedicated product routes, and interactive sample interfaces. These screens are frontend concepts only; platform capabilities are not connected to backend services.
 
 ---
 
